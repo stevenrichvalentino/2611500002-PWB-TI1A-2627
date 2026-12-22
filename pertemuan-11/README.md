@@ -16,3 +16,6 @@
 - Mengambil setiap baris hasil kueri menjadi larik asosiatif `$dataKontak` menggunakan perulangan `while ($baris = mysqli_fetch_assoc($hasil))`.
 - Menampilkan seluruh data kontak pada bagian `#hasilKontak` menggunakan perulangan `foreach` serta mengamankan keluaran HTML menggunakan fungsi `bersihkan()` (`htmlspecialchars()`) dan `nl2br()` untuk kolom `pesan`.
 - Menangani kondisi tabel kosong menggunakan percabangan `if (count($dataKontak) > 0)` untuk menampilkan pesan `Belum ada data kontak yang tersimpan.`.
+## 4. Hasil Pengujian Aktual
+- **Koneksi Basis Data:** Pengujian koneksi berhasil terhubung ke `db_pwd_2611500002`; pengujian simulasi nama basis data salah berhasil menampilkan pesan `Koneksi ke basis data gagal.`.
+- **Kueri SELECT & Penyajian Data:** Halaman `pertemuan-11/index.php` berhasil mengambil dan menampilkan seluruh data dari `tbl_kontak_2611500002`. Saat tabel dikosongkan sementara, halaman menampilkan pesan `Belum ada data kontak yang tersimpan.`.
