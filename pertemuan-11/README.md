@@ -10,4 +10,4 @@
 ## 2. Implementasi Koneksi PHP-MySQL (`koneksi.php`)
 - Membuat berkas `koneksi.php` dengan parameter koneksi lokal (`localhost`, `root`, password kosong, basis data `db_pwd_2611500002`).
 - Mengatur `mysqli_report(MYSQLI_REPORT_OFF)` dan membuat koneksi menggunakan `mysqli_connect()`, disertai penanganan kegagalan menggunakan `if (!$koneksi) { die("Koneksi ke basis data gagal."); }`.
-- Mengintegrasikan `koneksi.php` ke halaman utama `index.php` menggunakan `require_once("koneksi.php")`.
+- Mengintegrasikan `koneksi.php` ke halaman utama `index.php` menggunakan `require_once("koneksi.php")`..
