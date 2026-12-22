@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost:3306
--- Generation Time: Dec 22, 2026 at 01:30 PM
+-- Generation Time: Dec 22, 2026 at 01:55 PM
 -- Server version: 8.4.3
 -- PHP Version: 8.3.33
 
@@ -47,7 +47,8 @@ INSERT INTO `tbl_kontak_2611500002` (`id`, `nama`, `email`, `semester`, `tanggal
 (1, 'Steven Rich Valentino', 'steven@example.com', 1, '2026-11-15', 'saran', 'HTML, CSS', 'TI', 'Rajin belajar pemrograman web dasar.'),
 (2, 'Andi', 'andi@example.com', 2, '2026-11-15', 'pertanyaan', 'HTML, CSS', 'TI', 'Saya ingin belajar pemrograman web.'),
 (3, 'Steven Rich Valentino', 'steven@example.com', 1, '2026-11-15', 'saran', 'HTML, CSS', 'TI', 'Rajin belajar pemrograman web dasar.'),
-(4, 'Andi', 'andi@example.com', 2, '2026-11-15', 'pertanyaan', 'HTML, CSS', 'TI', 'Saya ingin belajar pemrograman web.');
+(4, 'Andi', 'andi@example.com', 2, '2026-11-15', 'pertanyaan', 'HTML, CSS', 'TI', 'Saya ingin belajar pemrograman web.'),
+(5, 'Steven Rich Valentino', 'boy044032@gmail.com', 1, '2026-12-22', 'pertanyaan', 'HTML', 'TI', 'halooooo');
 
 --
 -- Indexes for dumped tables
@@ -67,7 +68,7 @@ ALTER TABLE `tbl_kontak_2611500002`
 -- AUTO_INCREMENT for table `tbl_kontak_2611500002`
 --
 ALTER TABLE `tbl_kontak_2611500002`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
