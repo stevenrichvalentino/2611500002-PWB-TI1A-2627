@@ -19,3 +19,4 @@
 ## 4. Hasil Pengujian Aktual
 - **Koneksi Basis Data:** Pengujian koneksi berhasil terhubung ke `db_pwd_2611500002`; pengujian simulasi nama basis data salah berhasil menampilkan pesan `Koneksi ke basis data gagal.`.
 - **Kueri SELECT & Penyajian Data:** Halaman `pertemuan-11/index.php` berhasil mengambil dan menampilkan seluruh data dari `tbl_kontak_2611500002`. Saat tabel dikosongkan sementara, halaman menampilkan pesan `Belum ada data kontak yang tersimpan.`.
+- **Ekspor SQL:** Basis data `db_pwd_2611500002` telah diekspor ulang ke `pertemuan-11/db_pwd_2611500002.sql`.
