@@ -11,3 +11,8 @@
 - Membuat berkas `koneksi.php` dengan parameter koneksi lokal (`localhost`, `root`, password kosong, basis data `db_pwd_2611500002`).
 - Mengatur `mysqli_report(MYSQLI_REPORT_OFF)` dan membuat koneksi menggunakan `mysqli_connect()`, disertai penanganan kegagalan menggunakan `if (!$koneksi) { die("Koneksi ke basis data gagal."); }`.
 - Mengintegrasikan `koneksi.php` ke halaman utama `index.php` menggunakan `require_once("koneksi.php")`..
+## 3. Implementasi Operasi READ dan Penyajian Data (`index.php`)
+- Menjalankan kueri `SELECT * FROM tbl_kontak_2611500002` menggunakan `mysqli_query()` dan memeriksa kegagalan kueri.
+- Mengambil setiap baris hasil kueri menjadi larik asosiatif `$dataKontak` menggunakan perulangan `while ($baris = mysqli_fetch_assoc($hasil))`.
+- Menampilkan seluruh data kontak pada bagian `#hasilKontak` menggunakan perulangan `foreach` serta mengamankan keluaran HTML menggunakan fungsi `bersihkan()` (`htmlspecialchars()`) dan `nl2br()` untuk kolom `pesan`.
+- Menangani kondisi tabel kosong menggunakan percabangan `if (count($dataKontak) > 0)` untuk menampilkan pesan `Belum ada data kontak yang tersimpan.`.
