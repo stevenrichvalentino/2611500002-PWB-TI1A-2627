@@ -17,3 +17,8 @@
 - **Hasil pengujian:** ID yang tersedia menampilkan `Data berhasil ditemukan.`, sedangkan ID positif yang tidak ada menampilkan `Data dengan ID tersebut tidak ditemukan.`.
 - **Status pengujian:** Berhasil
 - **Catatan kendala:** Tidak ada.
+## G.1–G.5 Prefill Formulir Edit dan Penonaktifan Submit P13
+- **Sumber nilai:** `$modeEdit`, `$recordDitemukan`, `$nilaiForm` (`$dataEdit` saat ditemukan, `$oldInput` saat tambah), dan `$minatForm` (`explode(",", ...)` + `array_map("trim", ...)`)
+- **Hasil pengujian:** Data record tampil pada input, textarea, radio, checkbox, dan select; mode tambah tetap punya tombol `Kirim` & `Batal`; mode edit menampilkan keterangan P14 dan mencegah pengiriman formulir.
+- **Status pengujian:** Berhasil
+- **Catatan kendala:** Tidak ada.
