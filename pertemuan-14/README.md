@@ -88,3 +88,21 @@
 ## G.4–G.6 Pengikatan, Eksekusi, & Penanganan Kegagalan UPDATE
 - Tipe parameter: `ssisssssi` (9 parameter), statement ditutup, kode CREATE dipertahankan
 - Status: Selesai
+## H.1–H.5 PRG & Flash Message
+- Redirect gagal UPDATE: `index.php?id={id}#contact`
+- Redirect berhasil UPDATE / CREATE: `index.php#contact`
+- Pengelolaan session (`form_errors`, `status_validasi`, `old_input`, `blokir_form`) & `unset()`: Sesuai
+- Status: Selesai
+
+## I.1–I.5 Pemertahanan Nilai Masukan & Penanganan ID/Record
+- `$hasOldInput` digunakan pada `$nilaiForm` dan `$minatForm`
+- PK tidak valid: formulir diblokir (`$blokirForm = true`)
+- Record tidak ditemukan: pesan tampil, tombol `Simpan Perubahan` tidak tampil
+- Status pengujian: Berhasil
+
+## J.1–J.4 Penyempurnaan Alur & Verifikasi READ
+- Pemisahan aksi `tambah`/`update`, kondisi `if (!$blokirForm)`, dan verifikasi hasil UPDATE melalui READ: Berhasil
+
+## K. Penugasan Pertemuan 14
+- Ekspor basis data `db_pwd_2611500002.sql` ditempatkan di `pertemuan-14/`
+- Status: Selesai

@@ -286,30 +286,38 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         }
     }
 
-    // Mengarahkan kembali browser ke halaman GET.
-    header("Location: index.php#contact");
+    // P14 (Bagian H.2 & H.3): PRG; pertahankan konteks edit jika proses UPDATE gagal.
+    $updateGagal = ($aksiForm === "update" && count($_SESSION["form_errors"] ?? []) > 0);
+    $tujuan = $updateGagal
+        ? "index.php?id=" . $idUpdate . "#contact"
+        : "index.php#contact";
+
+    header("Location: " . $tujuan);
     exit;
 }
 
-// P12: Mengambil pesan sementara dari session setelah redirect.
+// P12/P14 (Bagian H.5 & I.2): Mengambil pesan sementara dari session setelah redirect.
 $errors = $_SESSION["form_errors"] ?? [];
 $statusValidasi = $_SESSION["status_validasi"] ?? "";
 $oldInput = $_SESSION["old_input"] ?? [];
+$hasOldInput = isset($_SESSION["old_input"]);
+$blokirForm = $_SESSION["blokir_form"] ?? false;
 
 // Menghapus data sementara agar hanya ditampilkan satu kali.
 unset($_SESSION["form_errors"]);
 unset($_SESSION["status_validasi"]);
 unset($_SESSION["old_input"]);
+unset($_SESSION["blokir_form"]);
 
-// P13 (Bagian G.1 & G.2): Menentukan mode formulir, status record, dan sumber nilai awal.
+// P13/P14 (Bagian I.3): Menentukan mode formulir, status record, dan sumber nilai awal.
 $modeEdit = isset($_GET["id"]);
 $recordDitemukan = ($dataEdit !== null);
 
-// Menentukan sumber nilai awal formulir.
-$nilaiForm = $recordDitemukan ? $dataEdit : $oldInput;
+// P14: Modif penentuan sumber nilai awal formulir.
+$nilaiForm = ($recordDitemukan && !$hasOldInput) ? $dataEdit : $oldInput;
 
-// Mengubah data minat dari database menjadi larik untuk prefill checkbox.
-$minatForm = $recordDitemukan
+// P14: Modif mengubah data minat dari database menjadi larik untuk prefill checkbox.
+$minatForm = ($recordDitemukan && !$hasOldInput)
     ? array_map("trim", explode(",", $dataEdit["minat"]))
     : ($oldInput["minat"] ?? []);
 
@@ -487,81 +495,83 @@ $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
                 </p>
             <?php endif; ?>
 
-            <!-- P14 (Bagian D.2–D.4): Form edit aktif via POST, input hidden aksi/id, dan pemisahan tombol -->
-            <form
-                id="contactForm"
-                class="js-contact-form <?= $modeEdit ? 'form-edit' : 'form-tambah' ?>"
-                <?= !$modeEdit ? 'data-validation="contact"' : '' ?>
-                action="index.php"
-                method="post"
-                novalidate>
-                <?php if ($modeEdit && $recordDitemukan): ?>
-                    <input type="hidden" name="aksi" value="update" />
-                    <input type="hidden" name="id" value="<?= bersihkan($dataEdit["id"]); ?>" />
-                <?php elseif (!$modeEdit): ?>
-                    <input type="hidden" name="aksi" value="tambah" />
-                <?php endif; ?>
+            <?php if (!$blokirForm): ?>
+                <!-- P14 (Bagian D.2–D.4 & J.1–J.3): Form edit aktif via POST, input hidden aksi/id, pemisahan tombol, dan blokir_form -->
+                <form
+                    id="contactForm"
+                    class="js-contact-form <?= $modeEdit ? 'form-edit' : 'form-tambah' ?>"
+                    <?= !$modeEdit ? 'data-validation="contact"' : '' ?>
+                    action="index.php"
+                    method="post"
+                    novalidate>
+                    <?php if ($modeEdit && $recordDitemukan): ?>
+                        <input type="hidden" name="aksi" value="update" />
+                        <input type="hidden" name="id" value="<?= bersihkan($dataEdit["id"]); ?>" />
+                    <?php elseif (!$modeEdit): ?>
+                        <input type="hidden" name="aksi" value="tambah" />
+                    <?php endif; ?>
 
-                <p class="form-feedback" data-form-feedback aria-live="polite"></p>
+                    <p class="form-feedback" data-form-feedback aria-live="polite"></p>
 
-                <div class="form-group">
-                    <label for="nama">Nama Lengkap</label><br />
-                    <input class="input-form" type="text" id="nama" name="nama" placeholder="Masukkan nama lengkap" minlength="3" maxlength="50" required value="<?= bersihkan($nilaiForm["nama"] ?? "") ?>" />
-                </div>
+                    <div class="form-group">
+                        <label for="nama">Nama Lengkap</label><br />
+                        <input class="input-form" type="text" id="nama" name="nama" placeholder="Masukkan nama lengkap" minlength="3" maxlength="50" required value="<?= bersihkan($nilaiForm["nama"] ?? "") ?>" />
+                    </div>
 
-                <div class="form-group">
-                    <label for="email">Email</label><br />
-                    <input class="input-form" type="email" id="email" name="email" placeholder="nama@email.com" required value="<?= bersihkan($nilaiForm["email"] ?? "") ?>" />
-                </div>
+                    <div class="form-group">
+                        <label for="email">Email</label><br />
+                        <input class="input-form" type="email" id="email" name="email" placeholder="nama@email.com" required value="<?= bersihkan($nilaiForm["email"] ?? "") ?>" />
+                    </div>
 
-                <div class="form-group">
-                    <label for="semester">Semester</label><br />
-                    <input class="input-form" type="number" id="semester" name="semester" min="1" max="14" required value="<?= bersihkan($nilaiForm["semester"] ?? "") ?>" />
-                </div>
+                    <div class="form-group">
+                        <label for="semester">Semester</label><br />
+                        <input class="input-form" type="number" id="semester" name="semester" min="1" max="14" required value="<?= bersihkan($nilaiForm["semester"] ?? "") ?>" />
+                    </div>
 
-                <div class="form-group">
-                    <label for="tanggal">Tanggal Kunjungan</label><br />
-                    <input class="input-form" type="date" id="tanggal" name="tanggal" required value="<?= bersihkan($nilaiForm["tanggal"] ?? "") ?>" />
-                </div>
+                    <div class="form-group">
+                        <label for="tanggal">Tanggal Kunjungan</label><br />
+                        <input class="input-form" type="date" id="tanggal" name="tanggal" required value="<?= bersihkan($nilaiForm["tanggal"] ?? "") ?>" />
+                    </div>
 
-                <div class="form-group">
-                    <p>Jenis Pesan</p>
-                    <input type="radio" id="pertanyaan" name="jenis_pesan" value="pertanyaan" required <?= ($nilaiForm["jenis_pesan"] ?? "") === "pertanyaan" ? "checked" : "" ?> />
-                    <label for="pertanyaan">Pertanyaan</label>
-                    <input type="radio" id="saran" name="jenis_pesan" value="saran" <?= ($nilaiForm["jenis_pesan"] ?? "") === "saran" ? "checked" : "" ?> />
-                    <label for="saran">Saran</label>
-                </div>
+                    <div class="form-group">
+                        <p>Jenis Pesan</p>
+                        <input type="radio" id="pertanyaan" name="jenis_pesan" value="pertanyaan" required <?= ($nilaiForm["jenis_pesan"] ?? "") === "pertanyaan" ? "checked" : "" ?> />
+                        <label for="pertanyaan">Pertanyaan</label>
+                        <input type="radio" id="saran" name="jenis_pesan" value="saran" <?= ($nilaiForm["jenis_pesan"] ?? "") === "saran" ? "checked" : "" ?> />
+                        <label for="saran">Saran</label>
+                    </div>
 
-                <div class="form-group">
-                    <p>Topik yang Diminati</p>
-                    <input type="checkbox" id="minat-html" name="minat[]" value="HTML" <?= in_array("HTML", $minatForm, true) ? "checked" : "" ?> />
-                    <label for="minat-html">HTML</label>
-                    <input type="checkbox" id="minat-css" name="minat[]" value="CSS" <?= in_array("CSS", $minatForm, true) ? "checked" : "" ?> />
-                    <label for="minat-css">CSS</label>
-                </div>
+                    <div class="form-group">
+                        <p>Topik yang Diminati</p>
+                        <input type="checkbox" id="minat-html" name="minat[]" value="HTML" <?= in_array("HTML", $minatForm, true) ? "checked" : "" ?> />
+                        <label for="minat-html">HTML</label>
+                        <input type="checkbox" id="minat-css" name="minat[]" value="CSS" <?= in_array("CSS", $minatForm, true) ? "checked" : "" ?> />
+                        <label for="minat-css">CSS</label>
+                    </div>
 
-                <div class="form-group">
-                    <label for="prodi">Program Studi</label><br />
-                    <select class="input-form" id="prodi" name="prodi" required>
-                        <option value="">-- Pilih Program Studi --</option>
-                        <option value="SI" <?= ($nilaiForm["prodi"] ?? "") === "SI" ? "selected" : "" ?>>Sistem Informasi</option>
-                        <option value="TI" <?= ($nilaiForm["prodi"] ?? "") === "TI" ? "selected" : "" ?>>Teknik Informatika</option>
-                    </select>
-                </div>
+                    <div class="form-group">
+                        <label for="prodi">Program Studi</label><br />
+                        <select class="input-form" id="prodi" name="prodi" required>
+                            <option value="">-- Pilih Program Studi --</option>
+                            <option value="SI" <?= ($nilaiForm["prodi"] ?? "") === "SI" ? "selected" : "" ?>>Sistem Informasi</option>
+                            <option value="TI" <?= ($nilaiForm["prodi"] ?? "") === "TI" ? "selected" : "" ?>>Teknik Informatika</option>
+                        </select>
+                    </div>
 
-                <div class="form-group">
-                    <label for="pesan">Pesan</label><br />
-                    <textarea class="input-form" id="pesan" name="pesan" maxlength="300" placeholder="Tulis pesan Anda" required><?= bersihkan($nilaiForm["pesan"] ?? "") ?></textarea>
-                </div>
+                    <div class="form-group">
+                        <label for="pesan">Pesan</label><br />
+                        <textarea class="input-form" id="pesan" name="pesan" maxlength="300" placeholder="Tulis pesan Anda" required><?= bersihkan($nilaiForm["pesan"] ?? "") ?></textarea>
+                    </div>
 
-                <?php if ($modeEdit && $recordDitemukan): ?>
-                    <button type="submit">Simpan Perubahan</button>
-                    <a href="index.php#contact">Batal</a>
-                <?php elseif (!$modeEdit): ?>
-                    <button type="submit">Kirim</button>
-                    <button type="reset">Batal</button>
-                <?php endif; ?>
-            </form>
+                    <?php if ($modeEdit && $recordDitemukan): ?>
+                        <button type="submit">Simpan Perubahan</button>
+                        <a href="index.php#contact">Batal</a>
+                    <?php elseif (!$modeEdit): ?>
+                        <button type="submit">Kirim</button>
+                        <button type="reset">Batal</button>
+                    <?php endif; ?>
+                </form>
+            <?php endif; ?>
 
             <!-- P13 (Bagian E.3 & F.7): Pesan hasil validasi ID & pengambilan satu record -->
             <?php if (isset($_GET["id"])): ?>
