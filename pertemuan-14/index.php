@@ -69,34 +69,48 @@ if (isset($_GET["id"])) {
     }
 }
 
-// P12: Mengambil dan memvalidasi data formulir.
+// P12/P14: Memproses formulir tambah dan edit.
 $errors = [];
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
-    // Mengambil data teks dari formulir.
-    $nama = is_string($_POST["nama"] ?? null)
-        ? trim($_POST["nama"])
-        : "";
-    $email = is_string($_POST["email"] ?? null)
-        ? trim($_POST["email"])
-        : "";
-    $semesterForm = is_string($_POST["semester"] ?? null)
-        ? trim($_POST["semester"])
-        : "";
-    $tanggal = is_string($_POST["tanggal"] ?? null)
-        ? trim($_POST["tanggal"])
-        : "";
-    $jenisPesan = is_string($_POST["jenis_pesan"] ?? null)
-        ? trim($_POST["jenis_pesan"])
-        : "";
-    $prodi = is_string($_POST["prodi"] ?? null)
-        ? trim($_POST["prodi"])
-        : "";
-    $pesan = is_string($_POST["pesan"] ?? null)
-        ? trim($_POST["pesan"])
-        : "";
+    // P14 (Bagian E.2–E.4): Memeriksa aksi formulir dan primary key.
+    $aksiForm = is_string($_POST["aksi"] ?? null) ? $_POST["aksi"] : "";
+    $idUpdate = null;
 
-    // Mengambil data checkbox.
+    if (!in_array($aksiForm, ["tambah", "update"], true)) {
+        $_SESSION["form_errors"] = ["Aksi formulir tidak valid. Tidak ada perubahan data yang dilakukan."];
+        $_SESSION["blokir_form"] = true;
+        header("Location: index.php#contact");
+        exit;
+    }
+
+    if ($aksiForm === "update") {
+        $idInput = is_string($_POST["id"] ?? null) ? trim($_POST["id"]) : "";
+        $idUpdate = filter_var(
+            $idInput,
+            FILTER_VALIDATE_INT,
+            ["options" => ["min_range" => 1]]
+        );
+
+        if ($idUpdate === false) {
+            $_SESSION["form_errors"] = ["ID data tidak valid. Perubahan tidak dapat disimpan."];
+            $_SESSION["old_input"] = [];
+            $_SESSION["blokir_form"] = true;
+            header("Location: index.php#contact");
+            exit;
+        }
+    }
+
+    // P14 (Bagian F.1 & F.2): Mengambil dan menormalisasi data teks dari formulir.
+    $nama = is_string($_POST["nama"] ?? null) ? trim($_POST["nama"]) : "";
+    $email = is_string($_POST["email"] ?? null) ? trim($_POST["email"]) : "";
+    $semesterForm = is_string($_POST["semester"] ?? null) ? trim($_POST["semester"]) : "";
+    $tanggal = is_string($_POST["tanggal"] ?? null) ? trim($_POST["tanggal"]) : "";
+    $jenisPesan = is_string($_POST["jenis_pesan"] ?? null) ? trim($_POST["jenis_pesan"]) : "";
+    $prodi = is_string($_POST["prodi"] ?? null) ? trim($_POST["prodi"]) : "";
+    $pesan = is_string($_POST["pesan"] ?? null) ? trim($_POST["pesan"]) : "";
+
+    // Mengambil dan menormalisasi data checkbox.
     $minatInput = $_POST["minat"] ?? [];
     $minatValid = [];
 
@@ -107,24 +121,19 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             }
         }
     }
+    $minatValid = array_values(array_unique($minatValid));
 
-    // Validasi nama.
+    // P14 (Bagian F.3): Validasi sisi peladen.
     if (strlen($nama) < 3 || strlen($nama) > 50) {
         $errors[] = "Nama harus diisi 3 sampai 50 karakter.";
     }
-
-    // Validasi email.
     if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
         $errors[] = "Alamat email tidak valid.";
     }
-
-    // Validasi semester.
     $semesterValid = filter_var($semesterForm, FILTER_VALIDATE_INT);
     if ($semesterValid === false || $semesterValid < 1 || $semesterValid > 14) {
         $errors[] = "Semester harus berupa angka 1 sampai 14.";
     }
-
-    // Validasi tanggal.
     $tanggalValid = false;
     if (preg_match('/^\d{4}-\d{2}-\d{2}$/', $tanggal)) {
         $bagianTanggal = explode("-", $tanggal);
@@ -134,32 +143,23 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             (int) $bagianTanggal[0]
         );
     }
-
     if (!$tanggalValid) {
         $errors[] = "Tanggal kunjungan tidak valid.";
     }
-
-    // Validasi jenis pesan.
     if (!in_array($jenisPesan, ["pertanyaan", "saran"], true)) {
         $errors[] = "Jenis pesan tidak valid.";
     }
-
-    // Validasi topik yang diminati.
     if (count($minatValid) === 0) {
         $errors[] = "Pilih minimal satu topik yang diminati.";
     }
-
-    // Validasi program studi.
     if (!in_array($prodi, ["SI", "TI"], true)) {
         $errors[] = "Program studi tidak valid.";
     }
-
-    // Validasi pesan.
     if ($pesan === "" || strlen($pesan) > 300) {
         $errors[] = "Pesan harus diisi dan maksimal 300 karakter.";
     }
 
-    // Menyimpan input untuk ditampilkan kembali jika validasi gagal.
+    // P14 (Bagian F.4): Menyusun nilai masukan untuk ditampilkan kembali jika gagal.
     $oldInput = [
         "nama" => $nama,
         "email" => $email,
@@ -171,9 +171,14 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         "pesan" => $pesan
     ];
 
+    // P14 (Bagian F.5): Penanganan kesalahan validasi & pemisahan cabang UPDATE/CREATE.
     if (count($errors) > 0) {
-        // Menyimpan pesan kesalahan dan input lama ke session.
         $_SESSION["form_errors"] = $errors;
+        $_SESSION["old_input"] = $oldInput;
+        unset($_SESSION["status_validasi"]);
+    } elseif ($aksiForm === "update") {
+        // Proses UPDATE dikembangkan pada Bagian G.
+        $_SESSION["form_errors"] = ["Proses penyimpanan UPDATE belum diaktifkan."];
         $_SESSION["old_input"] = $oldInput;
         unset($_SESSION["status_validasi"]);
     } else {

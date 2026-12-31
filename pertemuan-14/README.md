@@ -50,3 +50,30 @@
 - Mode tambah: `Kirim` dan `Batal`
 - Record tidak ditemukan: Tombol pengiriman tidak ditampilkan
 - Status: Selesai
+## E.1 Pemeriksaan Metode Permintaan
+- `$_SERVER["REQUEST_METHOD"] === "POST"`: Tetap tersedia
+- Status: Selesai
+
+## E.2 Pemeriksaan Aksi Formulir
+- Nilai diizinkan: `tambah`, `update` via `in_array()`
+- Status: Selesai
+
+## E.3 Validasi Primary Key
+- Fungsi: `FILTER_VALIDATE_INT` (`min_range => 1`) untuk `aksi === "update"`
+- Status: Selesai
+
+## E.4 Pemeriksaan Penanganan Permintaan Tidak Valid
+- Session error, redirect, dan `exit`: Sesuai
+- Status: Selesai
+
+## F.1–F.2 Pengambilan & Normalisasi Data Masukan
+- `trim()` pada teks, `in_array()` + `array_values(array_unique())` pada `minat`
+- Status: Selesai
+
+## F.3 Validasi Data Masukan
+- Nama, email, semester, tanggal, jenis pesan, minat, prodi, pesan: Sesuai
+- Status: Selesai
+
+## F.4–F.5 Penyusunan `$oldInput` & Penanganan Kesalahan Validasi
+- 8 elemen `$oldInput` tersimpan ke `$_SESSION["old_input"]` saat error
+- Status: Selesai
