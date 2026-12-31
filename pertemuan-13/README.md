@@ -6,3 +6,8 @@
 - **Hasil pengujian:** Setiap record pada daftar kontak menampilkan tautan `Edit`, mengarahkan URL sesuai nilai `id` record yang diklik, dan menggulir ke bagian `#contact`.
 - **Status pengujian:** Berhasil
 - **Catatan kendala:** Tidak ada.
+## E.4 Pengujian Penerimaan dan Validasi Primary Key melalui GET
+- **Filter:** `FILTER_VALIDATE_INT` dengan `min_range => 1` setelah `trim()`
+- **Hasil pengujian:** ID bilangan bulat positif lolos validasi (tidak memunculkan `ID data tidak valid.`), sedangkan `abc` dan `0` menampilkan `ID data tidak valid.`.
+- **Status pengujian:** Berhasil
+- **Catatan kendala:** Tidak ada.
