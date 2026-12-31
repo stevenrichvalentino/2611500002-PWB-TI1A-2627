@@ -22,3 +22,8 @@
 - **Hasil pengujian:** Data record tampil pada input, textarea, radio, checkbox, dan select; mode tambah tetap punya tombol `Kirim` & `Batal`; mode edit menampilkan keterangan P14 dan mencegah pengiriman formulir.
 - **Status pengujian:** Berhasil
 - **Catatan kendala:** Tidak ada.
+## J. Penugasan Pertemuan 13
+- **Direktori proyek:** `pertemuan-13/` (baseline `pertemuan-12/` tetap utuh)
+- **Ekspor basis data:** `pertemuan-13/db_pwd_2611500002.sql`
+- **Batasan P13:** Pemilihan record via `GET`, validasi ID, `SELECT` Prepared Statement, prefill formulir edit, serta pemeliharaan `CREATE` & `READ` (proses `UPDATE` & `DELETE` belum diterapkan).
+- **Status akhir:** Selesai, siap di-push ke GitHub dan dikumpulkan di LMS Atma Luhur.
