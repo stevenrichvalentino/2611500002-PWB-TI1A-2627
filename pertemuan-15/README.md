@@ -35,3 +35,23 @@
 - Pemrosesan: Validasi primary key dan MySQLi Prepared Statement
 - Penanganan hasil: PRG dan flash message berbasis session
 - Status: Alur operasi DELETE telah dipahami.
+
+### D.1 Menambahkan Aksi DELETE
+- Berkas: `index.php`
+- Aksi yang diizinkan: `tambah`, `update`, `hapus`
+- Status: Selesai.
+
+### D.2 Validasi Primary Key DELETE
+- Variabel: `$idInput` dan `$idHapus` (`FILTER_VALIDATE_INT`, minimum `1`)
+- Pengujian fungsional: Dilakukan pada tahap G.
+- Status: Selesai.
+
+### E. Menjalankan Operasi DELETE
+- Kueri: `DELETE FROM tbl_kontak_2611500002 WHERE id = ?` (tipe `i`, `mysqli_stmt_affected_rows()`, `mysqli_stmt_close()`)
+- Pengujian fungsional: Dilakukan pada tahap G.
+- Status: Selesai.
+
+### F. Menerapkan PRG dan Flash Message
+- Pengalihan: `index.php#contact` + `exit`, flash message berbasis session (`form_errors`, `status_validasi`) + `unset()`
+- Pengujian fungsional: Dilakukan pada tahap G.
+- Status: Selesai.

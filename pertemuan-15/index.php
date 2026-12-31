@@ -69,21 +69,65 @@ if (isset($_GET["id"])) {
     }
 }
 
-// P12/P14: Memproses formulir tambah dan edit.
+// P12/P14/P15: Memproses formulir tambah, edit, dan hapus.
 $errors = [];
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
-    // P14 (Bagian E.2–E.4): Memeriksa aksi formulir dan primary key.
+    // P14/P15 (Bagian D.1): Memeriksa aksi formulir yang diizinkan.
     $aksiForm = is_string($_POST["aksi"] ?? null) ? $_POST["aksi"] : "";
     $idUpdate = null;
 
-    if (!in_array($aksiForm, ["tambah", "update"], true)) {
+    if (!in_array($aksiForm, ["tambah", "update", "hapus"], true)) {
         $_SESSION["form_errors"] = ["Aksi formulir tidak valid. Tidak ada perubahan data yang dilakukan."];
         $_SESSION["blokir_form"] = true;
         header("Location: index.php#contact");
         exit;
     }
 
+    // P15 (Bagian D.2 & E.1): Validasi primary key dan eksekusi DELETE.
+    if ($aksiForm === "hapus") {
+        $idInput = is_string($_POST["id"] ?? null) ? trim($_POST["id"]) : "";
+        $idHapus = filter_var(
+            $idInput,
+            FILTER_VALIDATE_INT,
+            ["options" => ["min_range" => 1]]
+        );
+
+        if ($idHapus === false) {
+            $_SESSION["form_errors"] = ["ID data tidak valid. Penghapusan tidak dapat dilakukan."];
+            unset($_SESSION["status_validasi"], $_SESSION["old_input"]);
+        } else {
+            $sqlDelete = "DELETE FROM tbl_kontak_2611500002 WHERE id = ?";
+            $stmtDelete = mysqli_prepare($koneksi, $sqlDelete);
+
+            if (!$stmtDelete) {
+                $_SESSION["form_errors"] = ["Kueri DELETE gagal disiapkan."];
+                unset($_SESSION["status_validasi"], $_SESSION["old_input"]);
+            } else {
+                mysqli_stmt_bind_param($stmtDelete, "i", $idHapus);
+
+                if (mysqli_stmt_execute($stmtDelete)) {
+                    if (mysqli_stmt_affected_rows($stmtDelete) === 1) {
+                        $_SESSION["status_validasi"] = "Data berhasil dihapus.";
+                        unset($_SESSION["form_errors"], $_SESSION["old_input"]);
+                    } else {
+                        $_SESSION["form_errors"] = ["Data tidak ditemukan atau tidak ada data yang dihapus."];
+                        unset($_SESSION["status_validasi"], $_SESSION["old_input"]);
+                    }
+                } else {
+                    $_SESSION["form_errors"] = ["Penghapusan data gagal dijalankan."];
+                    unset($_SESSION["status_validasi"], $_SESSION["old_input"]);
+                }
+
+                mysqli_stmt_close($stmtDelete);
+            }
+        }
+
+        header("Location: index.php#contact");
+        exit;
+    }
+
+    // P14: Memvalidasi primary key sebelum proses UPDATE.
     if ($aksiForm === "update") {
         $idInput = is_string($_POST["id"] ?? null) ? trim($_POST["id"]) : "";
         $idUpdate = filter_var(
