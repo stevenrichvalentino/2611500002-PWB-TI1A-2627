@@ -55,3 +55,22 @@
 - Pengalihan: `index.php#contact` + `exit`, flash message berbasis session (`form_errors`, `status_validasi`) + `unset()`
 - Pengujian fungsional: Dilakukan pada tahap G.
 - Status: Selesai.
+
+### G. Menambahkan Formulir DELETE
+- Berkas: `index.php` dan `style.css`
+- Formulir: POST dengan `aksi=hapus`, `id`, dan konfirmasi `confirm()`
+- Tampilan: Tombol Edit dan Delete sejajar pada setiap record
+- Pengujian pembatalan penghapusan: Berhasil
+- Pengujian penghapusan & flash message (`Data berhasil dihapus.`): Berhasil
+- Pemeriksaan persistensi setelah reload: Berhasil
+- Status: Selesai.
+
+### H. Persiapan UAS
+- Ruang lingkup: CRUD satu tabel (`tbl_kontak_2611500002`)
+- Materi: HTML, CSS, PHP, MySQLi Prepared Statement, validasi, session, PRG, Git/GitHub
+- Durasi UAS: 100 menit | Lingkungan: Laragon/localhost | Pengumpulan: GitHub & LMS
+- Status: Persiapan teknis dan materi telah diperiksa.
+
+### I. Penugasan Pertemuan 15
+- Ekspor basis data `db_pwd_2611500002.sql` ditempatkan di `pertemuan-15/`
+- Status: Selesai.
