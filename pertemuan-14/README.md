@@ -77,3 +77,14 @@
 ## F.4–F.5 Penyusunan `$oldInput` & Penanganan Kesalahan Validasi
 - 8 elemen `$oldInput` tersimpan ke `$_SESSION["old_input"]` saat error
 - Status: Selesai
+## G.1 Pemeriksaan Keberadaan Record
+- Kueri: `SELECT id FROM tbl_kontak_2611500002 WHERE id = ?` (tipe `i`)
+- Status: Selesai
+
+## G.2–G.3 Penyusunan & Persiapan Kueri UPDATE
+- Tabel: `tbl_kontak_2611500002` (8 atribut + `WHERE id = ?`) via `mysqli_prepare()`
+- Status: Selesai
+
+## G.4–G.6 Pengikatan, Eksekusi, & Penanganan Kegagalan UPDATE
+- Tipe parameter: `ssisssssi` (9 parameter), statement ditutup, kode CREATE dipertahankan
+- Status: Selesai

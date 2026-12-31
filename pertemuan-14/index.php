@@ -171,16 +171,72 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         "pesan" => $pesan
     ];
 
-    // P14 (Bagian F.5): Penanganan kesalahan validasi & pemisahan cabang UPDATE/CREATE.
+    // P14 (Bagian F.5 & G.1–G.6): Penanganan validasi, UPDATE, dan CREATE.
     if (count($errors) > 0) {
         $_SESSION["form_errors"] = $errors;
         $_SESSION["old_input"] = $oldInput;
         unset($_SESSION["status_validasi"]);
     } elseif ($aksiForm === "update") {
-        // Proses UPDATE dikembangkan pada Bagian G.
-        $_SESSION["form_errors"] = ["Proses penyimpanan UPDATE belum diaktifkan."];
-        $_SESSION["old_input"] = $oldInput;
-        unset($_SESSION["status_validasi"]);
+        // Memastikan primary key valid benar-benar menunjuk record yang ada.
+        $sqlCek = "SELECT id FROM tbl_kontak_2611500002 WHERE id = ?";
+        $stmtCek = mysqli_prepare($koneksi, $sqlCek);
+        $recordAda = false;
+
+        if ($stmtCek) {
+            mysqli_stmt_bind_param($stmtCek, "i", $idUpdate);
+            if (mysqli_stmt_execute($stmtCek)) {
+                $hasilCek = mysqli_stmt_get_result($stmtCek);
+                $recordAda = $hasilCek && mysqli_num_rows($hasilCek) === 1;
+                if ($hasilCek) {
+                    mysqli_free_result($hasilCek);
+                }
+            }
+            mysqli_stmt_close($stmtCek);
+        }
+
+        if (!$recordAda) {
+            $_SESSION["form_errors"] = ["Data yang akan diubah tidak ditemukan atau tidak dapat diperiksa."];
+            $_SESSION["old_input"] = $oldInput;
+            unset($_SESSION["status_validasi"]);
+        } else {
+            $minat = implode(", ", $minatValid);
+            $sqlUpdate = "UPDATE tbl_kontak_2611500002
+                SET nama = ?, email = ?, semester = ?, tanggal = ?,
+                    jenis_pesan = ?, minat = ?, prodi = ?, pesan = ?
+                WHERE id = ?";
+            $stmtUpdate = mysqli_prepare($koneksi, $sqlUpdate);
+
+            if ($stmtUpdate) {
+                mysqli_stmt_bind_param(
+                    $stmtUpdate,
+                    "ssisssssi",
+                    $nama,
+                    $email,
+                    $semesterValid,
+                    $tanggal,
+                    $jenisPesan,
+                    $minat,
+                    $prodi,
+                    $pesan,
+                    $idUpdate
+                );
+
+                if (mysqli_stmt_execute($stmtUpdate)) {
+                    $_SESSION["status_validasi"] = "Perubahan data berhasil disimpan.";
+                    unset($_SESSION["form_errors"], $_SESSION["old_input"]);
+                } else {
+                    $_SESSION["form_errors"] = ["Perubahan data gagal disimpan ke database."];
+                    $_SESSION["old_input"] = $oldInput;
+                    unset($_SESSION["status_validasi"]);
+                }
+
+                mysqli_stmt_close($stmtUpdate);
+            } else {
+                $_SESSION["form_errors"] = ["Kueri UPDATE gagal disiapkan."];
+                $_SESSION["old_input"] = $oldInput;
+                unset($_SESSION["status_validasi"]);
+            }
+        }
     } else {
         // Menggabungkan pilihan minat menjadi satu teks.
         $minat = implode(", ", $minatValid);
