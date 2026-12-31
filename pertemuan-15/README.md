@@ -1,1 +1,37 @@
+# PWD Pertemuan 15 (DELETE melalui POST dan Integrasi CRUD)
 
+## Identitas Pengembangan
+- Mata kuliah: Pemrograman Web Dasar
+- Pertemuan: 15
+- Topik: CRUD DELETE melalui POST dan Persiapan UAS
+- Mahasiswa: Steven Rich Valentino (2611500002)
+- Direktori pengembangan: `pertemuan-15/`
+- Baseline: Kode final P14 (`pertemuan-14/`)
+
+## B.1 Pemeriksaan Artefak P14
+- Status aplikasi: Dapat dijalankan
+- Fitur READ: Data berhasil ditampilkan
+- Fitur CREATE: Berhasil
+- Fitur UPDATE: Berhasil
+- Fitur DELETE: Belum tersedia pada baseline P14
+- Status pemeriksaan: Berhasil
+- Catatan kendala: Tidak ada.
+
+## B.2 Pemeriksaan Struktur Direktori dan Lingkungan Pengembangan
+- Berkas tersedia: `index.php`, `fungsi.php`, `koneksi.php`, `script.js`, `style.css`, `img/foto-profil.jpeg`
+- Layanan: Apache dan MySQL berjalan
+- Status pemeriksaan: Berhasil
+- Catatan kendala: Tidak ada.
+
+## B.3 Pemeriksaan Basis Data dan Tabel Kontak
+- Basis data: `db_pwd_2611500002`
+- Tabel: `tbl_kontak_2611500002` (`id` INT PRIMARY KEY AUTO_INCREMENT)
+- Status pemeriksaan: Berhasil
+- Catatan kendala: Tidak ada.
+
+### Tahap C Memahami Konsep dan Alur Operasi DELETE
+- Operasi: DELETE berdasarkan primary key (`id`)
+- Metode pengiriman: POST setelah konfirmasi pengguna
+- Pemrosesan: Validasi primary key dan MySQLi Prepared Statement
+- Penanganan hasil: PRG dan flash message berbasis session
+- Status: Alur operasi DELETE telah dipahami.
