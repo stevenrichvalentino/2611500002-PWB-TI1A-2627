@@ -11,3 +11,9 @@
 - **Hasil pengujian:** ID bilangan bulat positif lolos validasi (tidak memunculkan `ID data tidak valid.`), sedangkan `abc` dan `0` menampilkan `ID data tidak valid.`.
 - **Status pengujian:** Berhasil
 - **Catatan kendala:** Tidak ada.
+## F.7 Pengujian Pengambilan Satu Record Menggunakan MySQLi Prepared Statement
+- **Kueri SELECT:** `SELECT * FROM tbl_kontak_2611500002 WHERE id = ?`
+- **Prepared Statement:** `mysqli_prepare()`, `mysqli_stmt_bind_param($stmtEdit, "i", $idValid)`, `mysqli_stmt_execute()`, `mysqli_stmt_get_result()`, `mysqli_fetch_assoc()`, `mysqli_free_result()`, `mysqli_stmt_close()`
+- **Hasil pengujian:** ID yang tersedia menampilkan `Data berhasil ditemukan.`, sedangkan ID positif yang tidak ada menampilkan `Data dengan ID tersebut tidak ditemukan.`.
+- **Status pengujian:** Berhasil
+- **Catatan kendala:** Tidak ada.
